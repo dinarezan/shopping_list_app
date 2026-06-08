@@ -1,0 +1,14 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Local data (so your actual grocery lists don't get pushed to GitHub)
+*.json
+
+*.odt
