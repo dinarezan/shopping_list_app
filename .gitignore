@@ -12,3 +12,4 @@ ENV/
 *.json
 
 *.odt
+test_brain.py
