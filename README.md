@@ -51,27 +51,3 @@ shopping_app/
 `db.py` is where the real Python logic lives (reading `db.py` top to bottom
 is a good way to understand the whole app). The `pages/` files are mostly
 Streamlit widgets calling those functions.
-
-## What to extend first
-
-Roughly in order of how much you'd learn from each:
-
-1. **Edit an ingredient's name.** Right now names are locked after creation
-   (per the original spec) — try adding a "rename" feature that updates the
-   name everywhere it's referenced. Good practice with `UPDATE` and thinking
-   through what "everywhere" means in a relational schema.
-2. **Undo the "checked" state visually.** Right now checked items just get
-   struck through — try graying out the whole row, or auto-sorting checked
-   items to the bottom of their section.
-3. **Export/import.** Add a button that dumps the whole database to a JSON
-   file, and one that restores it — useful for backups, and good practice
-   with `sqlite3` + `json`.
-4. **Recipes with scaling.** Add a "servings" field to meals, and scale
-   quantities up/down automatically when adding a meal to a plan (e.g. "make
-   this for 4 people instead of 2").
-5. **Basic tests.** The `db.py` module has zero Streamlit dependency, so it's
-   easy to unit test with `pytest` — write tests for the quantity-summing and
-   sorting logic in `create_shopping_list()` / `get_list_items()`.
-6. **Swap SQLite for a REST API.** If you later want this on your phone too,
-   the natural next step is wrapping `db.py`'s functions in a small FastAPI
-   app and pointing a mobile-friendly frontend at it instead of Streamlit.
